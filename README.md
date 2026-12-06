@@ -7,7 +7,7 @@
 
 ---
 
-## 📁 CẤU TRÚC KHO LƯU TRỮ
+## CẤU TRÚC KHO LƯU TRỮ
 
 1. **`chuyen_de_1_khai_thac_csdl.sql`**:
    - File script SQL nâng cao cốt lõi phục vụ bảo vệ đồ án:
@@ -15,26 +15,24 @@
      - **2 Functions** tìm phòng trống và tính chi phí lưu trú.
      - **2 Stored Procedures** Check-in và Check-out giao dịch an toàn (Transaction ACID).
      - **5 Analytic Views** khai thác dữ liệu doanh thu, công suất phòng, top dịch vụ, phân hạng khách VIP.
-     - **6 Composite Indexes** tối ưu hóa truy vấn hiệu năng cao (`EXPLAIN ANALYZE`).
-     - **Role-Based Access Control (RBAC)** phân quyền Admin vs Lễ tân.
+     - **Chỉ mục khóa ngoại & Composite Indexes** tối ưu hóa truy vấn hiệu năng cao (`EXPLAIN ANALYZE`).
+     - **Role-Based Access Control (RBAC)** và **Row Level Security (RLS)** phân quyền Admin vs Lễ tân.
 
-2. **`CHUYEN_DE_1_BAO_CAO_CSDL.md`**:
-   - Thuyết minh báo cáo hoàn chỉnh phục vụ in ấn nộp bài: Sơ đồ ERD (Mermaid), Từ điển dữ liệu (Data Dictionary), Chứng minh chuẩn hóa 3NF/BCNF, Giải thích chi tiết thuật toán của từng Trigger, Stored Procedure và View.
+2. **`tuanminh_functions_and_procedures.sql`**:
+   - Script chuyên sâu 2 Functions và 2 Stored Procedures phần phân công của Trưởng nhóm Lê Trần Tuấn Minh.
 
-3. **`supabase_schema_and_data.sql`**:
-   - Script tạo 10 bảng thực thể ban đầu và dữ liệu mẫu (phòng, loại phòng, nhân viên, dịch vụ, voucher, tài khoản).
-
-4. **`QLKS.sql`**:
-   - Script SQL Server dự phòng tham khảo.
+3. **`supabase_schema_and_data.sql`** & **`supabase_fix_security.sql`**:
+   - Script khởi tạo đầy đủ các bảng thực thể, dữ liệu mẫu chuẩn và chính sách bảo mật RLS trên Supabase PostgreSQL.
 
 ---
 
-## 🚀 HƯỚNG DẪN CHẠY TRÊN SUPABASE / POSTGRESQL
+## HƯỚNG DẪN CHẠY TRÊN SUPABASE / POSTGRESQL
 
-1. Đăng nhập vào **Supabase** ➔ Mở **SQL Editor**.
+1. Đăng nhập vào **Supabase** -> Mở **SQL Editor**.
 2. Chạy file `supabase_schema_and_data.sql` để tạo bảng và nạp dữ liệu mẫu ban đầu.
-3. Chạy file `chuyen_de_1_khai_thac_csdl.sql` để thiết lập toàn bộ Trigger, Procedure, View, Index và Phân quyền.
-4. Truy vấn thử các View phân tích:
+3. Chạy file `chuyen_de_1_khai_thac_csdl.sql` để thiết lập toàn bộ Trigger, Function, Procedure, View, Index và Role nghiệp vụ.
+4. Chạy file `supabase_fix_security.sql` để kích hoạt Row Level Security (RLS), chính sách phân quyền chi tiết và cố định `search_path` an toàn.
+5. Truy vấn thử các View phân tích:
    ```sql
    SELECT * FROM vw_KhaiThacDoanhThuTheoThang;
    SELECT * FROM vw_KhaiThacCongSuatLoaiPhong;
